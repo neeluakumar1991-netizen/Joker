@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blox Fruits | TRUE FINAL FORM</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:radial-gradient(circle at top,#0b0020,#000);
+color:#fff;
+overflow-x:hidden;
+}
+
+/* LOADING SCREEN */
+#loader{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:9999;
+}
+
+.spinner{
+width:120px;
+height:120px;
+border:5px solid #111;
+border-top:5px solid #ff0055;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+
+#loader h1{
+margin-top:20px;
+color:#ff0055;
+animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+0%,100%{opacity:1;}
+50%{opacity:0.3;}
+}
+
+/* HEADER */
+header{
+padding:60px;
+text-align:center;
+background:linear-gradient(135deg,#ff0055,#4d00ff);
+box-shadow:0 0 50px #ff0055;
+}
+
+header h1{
+font-size:60px;
+text-shadow:0 0 20px black;
+}
+
+header p{
+margin-top:10px;
+font-size:18px;
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:20px;
+background:#050010;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav button{
+padding:12px 25px;
+background:transparent;
+border:2px solid #ff0055;
+color:white;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 15px #ff0055;
+}
+
+nav button:hover{
+background:#ff0055;
+transform:scale(1.1);
+}
+
+/* SECTIONS */
+section{
+padding:80px 10%;
+min-height:100vh;
+}
+
+section h2{
+font-size:40px;
+color:#ff0055;
+margin-bottom:30px;
+text-shadow:0 0 15px #ff0055;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+}
+
+.card{
+padding:20px;
+background:rgba(255,255,255,0.05);
+border:2px solid #4d00ff;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 20px #4d00ff;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 0 40px #ff0055;
+}
+
+/* POPUP */
+#popup{
+position:fixed;
+top:0;left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+#popupContent{
+background:#12002a;
+padding:40px;
+border:3px solid #ff0055;
+max-width:600px;
+box-shadow:0 0 40px #ff0055;
+}
+
+#popupContent h3{
+color:#ff0055;
+margin-bottom:15px;
+}
+
+#close{
+margin-top:20px;
+padding:10px 20px;
+background:#ff0055;
+border:none;
+cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+padding:40px;
+text-align:center;
+background:#050010;
+box-shadow:0 0 30px #4d00ff;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+<div class="spinner"></div>
+<h1>LOADING BLOX FRUITS...</h1>
+</div>
+
+<header>
+<h1>BLOX FRUITS</h1>
+<p>TRUE FINAL • MASTERED ULTRA INSTINCT</p>
+</header>
+
+<nav>
+<button onclick="scrollToSection('home')">HOME</button>
+<button onclick="scrollToSection('fruits')">FRUITS</button>
+<button onclick="scrollToSection('items')">ITEMS</button>
+<button onclick="scrollToSection('admins')">ADMINS</button>
+</nav>
+
+<section id="home">
+<h2>About The Game</h2>
+<p>
+Blox Fruits is a legendary Roblox game inspired by One Piece.
+Players explore seas, fight bosses, awaken fruits, and become the strongest.
+Playable on PC, Mobile, Xbox.
+</p>
+</section>
+
+<section id="fruits">
+<h2>Devil Fruits (Update 29)</h2>
+<div class="grid">
+<div class="card" onclick="openPopup('Dragon','Legendary Beast Fruit with insane damage')">Dragon</div>
+<div class="card" onclick="openPopup('Leopard','Fastest PvP fruit in game')">Leopard</div>
+<div class="card" onclick="openPopup('Kitsune','Mythical fox fruit with transformation')">Kitsune</div>
+<div class="card" onclick="openPopup('Dough','Awakened PvP monster')">Dough</div>
+<div class="card" onclick="openPopup('Control','Room-based sword domination')">Control</div>
+<div class="card" onclick="openPopup('Venom','Poison AoE destruction')">Venom</div>
+<div class="card" onclick="openPopup('Shadow','Dark life-steal fruit')">Shadow</div>
+<div class="card" onclick="openPopup('Spirit','Summons spirits for combat')">Spirit</div>
+<div class="card" onclick="openPopup('Mammoth','Massive damage and defense')">Mammoth</div>
+<div class="card" onclick="openPopup('Light','Fast grinding fruit')">Light</div>
+</div>
+</section>
+
+<section id="items">
+<h2>Items & Weapons</h2>
+<div class="grid">
+<div class="card" onclick="openPopup('Cursed Dual Katana','End-game sword')">Cursed Dual Katana</div>
+<div class="card" onclick="openPopup('True Triple Katana','Legendary sword set')">True Triple Katana</div>
+<div class="card" onclick="openPopup('Soul Guitar','Top tier gun')">Soul Guitar</div>
+<div class="card" onclick="openPopup('Kabucha','Sniper gun')">Kabucha</div>
+<div class="card" onclick="openPopup('Godhuman','Strongest fighting style')">Godhuman</div>
+<div class="card" onclick="openPopup('Dragon Talon','Fire martial art')">Dragon Talon</div>
+</div>
+</section>
+
+<section id="admins">
+<h2>Owners & Admins</h2>
+<div class="grid">
+<div class="card" onclick="openPopup('Gamer Robot','Main Owner & Developer')">Gamer Robot</div>
+<div class="card" onclick="openPopup('Mygame43','Co-Owner')">Mygame43</div>
+<div class="card" onclick="openPopup('Admin Team','Game Moderators')">Admins</div>
+</div>
+</section>
+
+<footer>
+<p>⚡ BLOX FRUITS FAN WEBSITE | TRUE FINAL FORM ⚡</p>
+</footer>
+
+<!-- POPUP -->
+<div id="popup">
+<div id="popupContent">
+<h3 id="popupTitle"></h3>
+<p id="popupText"></p>
+<button id="close" onclick="closePopup()">CLOSE</button>
+</div>
+</div>
+
+<script>
+window.onload=function(){
+setTimeout(()=>{document.getElementById("loader").style.display="none";},2500);
+}
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function openPopup(title,text){
+document.getElementById("popupTitle").innerText=title;
+document.getElementById("popupText").innerText=text;
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+  </html>
